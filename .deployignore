@@ -1,0 +1,34 @@
+# Excluded from the rsync to WP Engine.
+#
+# Only crowdin-l10n.php, includes/ and build/ are needed at runtime. The JS bundle is
+# self-contained: webpack inlines the plugin's own modules and externalises every
+# @wordpress/* import to a wp-* global WordPress already enqueues.
+#
+# NOTE: build/ is in .gitignore but must NOT be listed here — CI compiles it and it is
+# the one directory that has to ship. build/index.asset.php in particular is required;
+# Editor_Assets reads the script dependencies and cache-busting hash from it.
+#
+# NOTE: overriding FLAGS drops the action's default --exclude=".*", so dotfiles are no
+# longer skipped automatically and every one that should stay behind is listed below.
+
+# Dev dependencies and sources
+node_modules/
+src/
+.dev/
+package.json
+package-lock.json
+
+# Repository metadata — .git in particular is large and has no business on the server
+.git/
+.github/
+.gitignore
+.deployignore
+
+# Never deploy credentials. Support/Env.php reads a .env from the plugin directory, so
+# a stray local one would otherwise be uploaded to production.
+.env
+.env.*
+
+.DS_Store
+*.log
+*.map

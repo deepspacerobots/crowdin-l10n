@@ -1,0 +1,28 @@
+/**
+ * Editor-only styling.
+ *
+ * The front end deliberately gets no styles at all: the span is a transport for the
+ * identifier, not a visual element, and the requirement was no wrapper presentation.
+ */
+
+.crl-popover {
+	.crl-popover__inner {
+		padding: 12px;
+		width: 320px;
+		max-height: 70vh;
+		overflow-y: auto;
+	}
+
+	.crl-popover__actions {
+		margin-top: 12px;
+		justify-content: flex-start;
+		gap: 8px;
+	}
+}
+
+// Marks a translated string in the editor without affecting layout.
+.editor-styles-wrapper .crl-string {
+	background-image: linear-gradient( to right, rgba( 0, 124, 186, 0.12 ), rgba( 0, 124, 186, 0.12 ) );
+	border-radius: 2px;
+	box-shadow: 0 1px 0 rgba( 0, 124, 186, 0.5 );
+}

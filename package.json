@@ -1,0 +1,15 @@
+{
+  "name": "crowdin-l10n",
+  "version": "0.1.0",
+  "description": "Inline translation format and locale preview for the block editor.",
+  "private": true,
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "lint:js": "wp-scripts lint-js src",
+    "test:unit": "wp-scripts test-unit-js"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
+  }
+}
